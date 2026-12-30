@@ -63,8 +63,6 @@ use crate::cred::Credentials;
 use crate::cred::GSSAPICred;
 use crate::cred::SSLCred;
 
-// XXX Need a MsgAuthN instance for this.
-
 /// Simplified credentials matched by [`BasicAuthN`].
 #[derive(Clone, Debug, Eq, Hash, PartialEq)]
 pub enum BasicCred {

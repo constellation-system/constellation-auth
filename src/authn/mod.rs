@@ -398,9 +398,6 @@ pub enum AuthNResult<Accept, Reject> {
     Reject(Reject)
 }
 
-// XXX This should be converted to an alias for a general trivial
-// [`Negotiator`] instance.
-
 /// Trivial session authenticator.
 ///
 /// This automatically passes every session, producing [`NullCred`] as
@@ -425,10 +422,12 @@ pub struct PassthruMsgAuthN<Msg, Prin: Clone + Display> {
     msg: PhantomData<Msg>
 }
 
+/// Type of negotiation for [`TrivialAuthN`].
 pub struct TrivialSessionNegotiation<Session> {
     stream: Session
 }
 
+/// Authenticator that produces a fixed principal.
 #[derive(Clone)]
 pub struct TrivialAuthN<Cred: Clone + Eq + Hash, Session> {
     stream: PhantomData<Session>,
