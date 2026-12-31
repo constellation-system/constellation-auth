@@ -604,6 +604,7 @@ impl Default for HostAuthNUnsafeConfig {
     }
 }
 
+#[cfg(feature = "gssapi")]
 impl BasicGSSAPICredConfig {
     /// Create a new `BasicGSSAPICredConfig` from its components.
     ///

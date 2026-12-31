@@ -854,6 +854,7 @@ where
     }
 }
 
+#[cfg(feature = "gssapi")]
 impl Display for BasicCredGSSAPIError {
     fn fmt(
         &self,
@@ -917,6 +918,7 @@ impl Display for BasicCred {
             } => {
                 write!(f, "ssl({})", subject_name.join(","))
             }
+            #[cfg(feature = "gssapi")]
             BasicCred::GSSAPI { name } => write!(f, "gssapi({})", name)
         }
     }
@@ -941,6 +943,7 @@ impl Display for BasicAuthNCreateError {
                     subject_name.join(",")
                 )
             }
+            #[cfg(feature = "gssapi")]
             BasicAuthNCreateError::DuplicateGSSAPI { name } => {
                 write!(f, "duplicate GSSAPI credential: {}", name)
             }
